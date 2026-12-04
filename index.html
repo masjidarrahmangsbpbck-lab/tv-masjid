@@ -6,52 +6,207 @@
   <title>Masjid Ar-Rahman - Green Sedayu Bizpark Cakung</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #0b192c; color: #fff; height: 100vh; overflow: hidden; border: 6px solid #d4af37; display: grid; grid-template-columns: 23% 37% 40%; }
-    
-    /* KOLOM 1: JADWAL SALAT */
-    .sidebar-salat { background: linear-gradient(180deg, #103152 0%, #0a1f36 100%); border-right: 4px solid #d4af37; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 18px; }
-    .waktu-item { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; transition: all 0.3s ease; }
-    .waktu-item.aktif { background: rgba(212, 175, 55, 0.25); border-left: 5px solid #ffd700; }
-    .waktu-icon { font-size: 1.9rem; width: 38px; text-align: center; color: #ffd700; }
-    .waktu-detail span { display: block; font-size: 1.05rem; color: #cbd5e1; }
-    .waktu-detail strong { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: 1px; }
+    body {
+      background: #0b192c;
+      color: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+      border: 6px solid #d4af37;
+      display: grid;
+      grid-template-columns: 22% 33% 45%;
+    }
 
-    /* KOLOM 2: LAPORAN KEUANGAN (1 KOLOM MERENTANG PENUH) */
-    .panel-keuangan { background: #081221; border-right: 4px solid #d4af37; display: flex; flex-direction: column; padding: 12px 16px; gap: 8px; height: 100%; }
-    .keuangan-title { background: #ffffff; color: #0f172a; font-weight: 800; font-size: 0.95rem; text-align: center; padding: 8px 10px; border-radius: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
-    .card-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
-    .stat-card { flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 0 18px; border-radius: 8px; box-shadow: 0 3px 6px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12); }
-    .stat-card span { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #f8fafc; }
-    .stat-card strong { font-size: 1.45rem; font-weight: 800; color: #ffffff; }
-    .bg-saldo { background: linear-gradient(90deg, #059669 0%, #10b981 100%); }
-    .bg-keluar-tot { background: linear-gradient(90deg, #9d174d 0%, #c026d3 100%); }
-    .bg-masuk-tot { background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%); }
-    .bg-item-masuk { background: linear-gradient(90deg, #0f294a 0%, #1e3a8a 100%); }
-    .bg-item-keluar { background: linear-gradient(90deg, #2e1035 0%, #4c1d95 100%); }
+    /* === KOLOM 1 (KIRI): JADWAL SALAT === */
+    .sidebar-salat {
+      background: linear-gradient(180deg, #103152 0%, #0a1f36 100%);
+      border-right: 4px solid #d4af37;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 15px;
+    }
+    .waktu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    .waktu-item.aktif {
+      background: rgba(212, 175, 55, 0.25);
+      border-left: 5px solid #ffd700;
+    }
+    .waktu-icon { font-size: 1.8rem; width: 34px; text-align: center; }
+    .waktu-detail span { display: block; font-size: 0.95rem; color: #cbd5e1; }
+    .waktu-detail strong { display: block; font-size: 2rem; line-height: 1.1; letter-spacing: 1px; }
 
-    /* KOLOM 3: HEADER, VIDEO/SLIDE, JAM ANALOG, RUNNING TEXT */
-    .main-area { display: flex; flex-direction: column; position: relative; height: 100%; }
-    .header-masjid { background: linear-gradient(90deg, #103152 0%, #194572 100%); padding: 12px 22px 8px 22px; text-align: right; border-bottom: 2px solid #d4af37; }
-    .header-masjid h1 { font-size: 2rem; color: #ffd700; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); }
-    .header-masjid p { font-size: 0.85rem; color: #e2e8f0; margin-top: 2px; }
-    .date-bar { background: #0b2239; padding: 6px 22px; text-align: right; font-size: 1.05rem; font-weight: 600; color: #fff; border-bottom: 2px solid #d4af37; }
+    /* === KOLOM 2 (TENGAH): REKAP KEUANGAN 1 JALUR KE BAWAH === */
+    .panel-keuangan {
+      background: #0d1b2a;
+      border-right: 4px solid #d4af37;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      height: 100%;
+    }
+    .keuangan-header {
+      background: #ffffff;
+      color: #0b192c;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+    .kartu-keuangan {
+      flex: 1;
+      border-radius: 8px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+      min-height: 0;
+    }
+    .kartu-keuangan .label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+    .kartu-keuangan .nilai {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .bg-saldo { background: linear-gradient(90deg, #00b074 0%, #059669 100%); }
+    .bg-keluar { background: linear-gradient(90deg, #d946ef 0%, #9333ea 100%); }
+    .bg-masuk { background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%); }
+    .bg-pos { background: linear-gradient(90deg, #2563eb 0%, #1e3a8a 100%); }
+
+    /* === KOLOM 3 (KANAN): HEADER, MEDIA (VIDEO/FOTO), JAM ANALOG, MARQUEE === */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      height: 100%;
+    }
+    .header-masjid {
+      background: linear-gradient(90deg, #103152 0%, #194572 100%);
+      padding: 10px 20px 8px 20px;
+      text-align: right;
+      border-bottom: 2px solid #d4af37;
+    }
+    .header-masjid h1 {
+      font-size: 1.85rem;
+      color: #ffd700;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .header-masjid p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .date-bar {
+      background: #0b2239;
+      padding: 6px 20px;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 2px solid #d4af37;
+    }
     .date-bar span.dot { color: #ffd700; margin-right: 6px; }
-    
-    .content-stage { flex: 1; position: relative; background: #091322; overflow: hidden; }
-    #slide-video, #slide-gambar { width: 100%; height: 100%; position: absolute; inset: 0; }
-    #slide-video iframe { width: 100%; height: 100%; border: none; }
-    #slide-gambar { display: none; align-items: center; justify-content: center; background: #050b14; }
-    #slide-gambar img { width: 100%; height: 100%; object-fit: contain; }
-    .slide-badge { position: absolute; top: 14px; left: 14px; z-index: 15; background: rgba(11, 25, 44, 0.88); border: 1.5px solid #d4af37; color: #ffd700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
 
-    .analog-clock-wrapper { position: absolute; left: 18px; bottom: 16px; z-index: 20; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.8)); }
-    .countdown-box { position: absolute; right: 16px; bottom: 16px; z-index: 20; background: rgba(11, 25, 44, 0.92); border: 2px solid #d4af37; padding: 6px 14px; border-radius: 8px; font-size: 1.15rem; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+    .content-stage {
+      flex: 1;
+      position: relative;
+      background: #000000;
+      overflow: hidden;
+    }
+    #slide-video, #slide-gambar {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+    #slide-video iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    #slide-gambar {
+      display: none;
+      background: #050d17;
+      align-items: center;
+      justify-content: center;
+    }
+    #slide-gambar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 15;
+      background: rgba(11, 25, 44, 0.85);
+      border: 1px solid #d4af37;
+      color: #ffd700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .analog-clock-wrapper {
+      position: absolute;
+      left: 15px;
+      bottom: 15px;
+      z-index: 20;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.85));
+    }
+
+    .countdown-box {
+      position: absolute;
+      right: 15px;
+      bottom: 15px;
+      z-index: 20;
+      background: rgba(11, 25, 44, 0.92);
+      border: 2px solid #d4af37;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .countdown-box span.label { color: #ffd700; }
-    .footer-marquee { background: #0b2239; border-top: 3px solid #d4af37; padding: 8px 0; font-size: 1.2rem; font-weight: 500; color: #fff; }
+
+    .footer-marquee {
+      background: #0b2239;
+      border-top: 3px solid #d4af37;
+      padding: 8px 0;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
-  <!-- KOLOM 1: JADWAL SALAT -->
+
+  <!-- KOLOM 1 (KIRI): JADWAL SALAT -->
   <aside class="sidebar-salat">
     <div class="waktu-item" id="box-subuh"><div class="waktu-icon">🌅</div><div class="waktu-detail"><span>Subuh</span><strong id="t-subuh">--:--</strong></div></div>
     <div class="waktu-item" id="box-terbit"><div class="waktu-icon">☀️</div><div class="waktu-detail"><span>Syuruq</span><strong id="t-terbit">--:--</strong></div></div>
@@ -61,37 +216,90 @@
     <div class="waktu-item" id="box-isya"><div class="waktu-icon">🌙</div><div class="waktu-detail"><span>Isya</span><strong id="t-isya">--:--</strong></div></div>
   </aside>
 
-  <!-- KOLOM 2: LAPORAN KEUANGAN -->
+  <!-- KOLOM 2 (TENGAH): REKAP LAPORAN KEUANGAN (1 JALUR KE BAWAH) -->
   <section class="panel-keuangan">
-    <div class="keuangan-title" id="judul-keuangan">LAPORAN KEUANGAN MASJID AR RAHMAN BIZPARK CAKUNG</div>
-    <div class="card-list">
-      <div class="stat-card bg-saldo"><span id="label-saldo">SALDO AKHIR</span><strong id="val-saldo">0</strong></div>
-      <div class="stat-card bg-keluar-tot"><span>TOTAL PENGELUARAN</span><strong id="val-keluar-tot">0</strong></div>
-      <div class="stat-card bg-masuk-tot"><span>TOTAL PENDAPATAN</span><strong id="val-masuk-tot">0</strong></div>
-      <div class="stat-card bg-item-masuk"><span>INFAQ KOTAK</span><strong id="val-kotak">0</strong></div>
-      <div class="stat-card bg-item-masuk"><span>DONATUR TETAP</span><strong id="val-donatur">0</strong></div>
-      <div class="stat-card bg-item-masuk"><span>PENDAPATAN QR</span><strong id="val-qr">0</strong></div>
-      <div class="stat-card bg-item-keluar"><span>SARPRAS</span><strong id="val-sarpras">0</strong></div>
-      <div class="stat-card bg-item-keluar"><span>BIAYA UTILITAS</span><strong id="val-utilitas">0</strong></div>
-      <div class="stat-card bg-item-keluar"><span>BISYARAT</span><strong id="val-bisyarat">0</strong></div>
+    <div class="keuangan-header" id="judul-keuangan">LAPORAN KEUANGAN MASJID AR RAHMAN BIZPARK CAKUNG</div>
+
+    <div class="kartu-keuangan bg-saldo">
+      <span class="label" id="lbl-saldo">SALDO AKHIR</span>
+      <span class="nilai" id="val-saldo">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-keluar">
+      <span class="label">TOTAL PENGELUARAN</span>
+      <span class="nilai" id="val-keluar">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-masuk">
+      <span class="label">TOTAL PENDAPATAN</span>
+      <span class="nilai" id="val-masuk">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-pos">
+      <span class="label">INFAQ KOTAK</span>
+      <span class="nilai" id="val-kotak">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-pos">
+      <span class="label">DONATUR TETAP</span>
+      <span class="nilai" id="val-donatur">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-pos">
+      <span class="label">PENDAPATAN QR</span>
+      <span class="nilai" id="val-qr">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-pos">
+      <span class="label">SARPRAS</span>
+      <span class="nilai" id="val-sarpras">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-pos">
+      <span class="label">BIAYA UTILITAS</span>
+      <span class="nilai" id="val-utilitas">0</span>
+    </div>
+
+    <div class="kartu-keuangan bg-pos">
+      <span class="label">BISYARAT</span>
+      <span class="nilai" id="val-bisyarat">0</span>
     </div>
   </section>
 
-  <!-- KOLOM 3: MEDIA & JAM -->
+  <!-- KOLOM 3 (KANAN): HEADER, VIDEO / FOTO SLIDE, JAM ANALOG, RUNNING TEXT -->
   <section class="main-area">
     <header class="header-masjid">
       <h1 id="nama-masjid">Masjid Ar-Rahman</h1>
       <p id="alamat-masjid">Green Sedayu Bizpark Cakung, Cakung Timur, Jakarta Timur</p>
     </header>
     <div class="date-bar"><span class="dot">•</span> <span id="tanggal-lengkap">Memuat tanggal...</span></div>
+
     <div class="content-stage">
-      <div class="slide-badge" id="media-badge">Video 1/1</div>
-      <div class="analog-clock-wrapper"><canvas id="analog-clock" width="165" height="165"></canvas></div>
-      <div id="slide-video"><iframe id="player-youtube" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
-      <div id="slide-gambar"><img id="img-poster" src="" alt="Informasi Masjid"></div>
-      <div class="countdown-box">🕒 <span class="label" id="next-prayer-name">Menuju Salat</span> <span id="next-prayer-timer">-00:00:00</span></div>
+      <div class="media-badge" id="badge-media">Video</div>
+
+      <div class="analog-clock-wrapper">
+        <canvas id="analog-clock" width="150" height="150"></canvas>
+      </div>
+
+      <div id="slide-video">
+        <iframe id="player-youtube" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+
+      <div id="slide-gambar">
+        <img id="img-poster" src="" alt="Info Kegiatan Masjid">
+      </div>
+
+      <div class="countdown-box">
+        🕒 <span class="label" id="next-prayer-name">Menuju Salat</span>
+        <span id="next-prayer-timer">-00:00:00</span>
+      </div>
     </div>
-    <footer class="footer-marquee"><marquee id="teks-berjalan" scrollamount="5">Selamat datang di Masjid Ar-Rahman Green Sedayu Bizpark Cakung • Luruskan dan rapatkan shaf • Harap nonaktifkan nada dering ponsel saat berada di dalam masjid.</marquee></footer>
+
+    <footer class="footer-marquee">
+      <marquee id="teks-berjalan" scrollamount="6">
+        Selamat datang di Masjid Ar-Rahman Green Sedayu Bizpark Cakung • Luruskan dan rapatkan shaf • Harap nonaktifkan nada dering ponsel saat berada di dalam masjid.
+      </marquee>
+    </footer>
   </section>
 
   <script>
@@ -99,9 +307,14 @@
       namaMasjid: "Masjid Ar-Rahman",
       alamatMasjid: "Green Sedayu Bizpark Cakung, Cakung Timur, Jakarta Timur",
       kodeKotaMyQuran: "1301",
-      csvLaporanBulananUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS0OI1sdCzoHFWhntdixDctLZa67UItLiqiDj0xN5Q_ba-ce8qy_gQaXXGv2Tpr2ia0ApNYJbhzS_Ty/pub?gid=2078099741&single=true&output=csv",
+
+      // LINK CSV LAPORAN BULANAN ANDA (SUDAH TERPASANG):
+      csvLaporanBulananUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSOOfsdCzoHFWntdxDctLZz67UtLiqIDj0xN6O_ba-co8qy_gQaXXGv2Tpr2IoOApNYJbhzS_Ty/pub?gid=2078099741&single=true&output=csv",
+
+      // OPSIONAL: LINK CSV TAB PENGATURAN UNTUK VIDEO & FOTO SLIDE
       csvSettingUrl: "TEMPEL_TAUTAN_CSV_PENGATURAN_DI_SINI",
-      defaultYoutubeId: "LXb3EKWsInQ",
+
+      defaultYoutubeId: "jNQXAC9IVRw",
       durasiPerVideoDetik: 45,
       durasiPerGambarDetik: 15
     };
@@ -110,9 +323,9 @@
     var tanggalTerakhir = "";
     var daftarVideo = [CONFIG.defaultYoutubeId];
     var daftarGambar = [];
-    var idxVideo = 0;
-    var idxGambar = 0;
-    var modeSaatIni = "video";
+    var indexVideo = 0;
+    var indexGambar = 0;
+    var modeSekarang = "VIDEO";
     var timerRotasi = null;
 
     // 1. JAM ANALOG
@@ -131,37 +344,42 @@
       ctx.clearRect(-radius, -radius, canvas.width, canvas.height);
       ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI); ctx.fillStyle = "#102a43"; ctx.fill();
       ctx.lineWidth = 5; ctx.strokeStyle = "#d4af37"; ctx.stroke();
+
       for (var i = 0; i < 60; i++) {
         var ang = (i * Math.PI) / 30;
-        ctx.beginPath(); ctx.rotate(ang); ctx.moveTo(0, -r + 5);
-        ctx.lineTo(0, i % 5 === 0 ? -r + 14 : -r + 9);
+        ctx.beginPath(); ctx.rotate(ang); ctx.moveTo(0, -r + 4);
+        ctx.lineTo(0, i % 5 === 0 ? -r + 13 : -r + 9);
         ctx.strokeStyle = i % 5 === 0 ? "#ffd700" : "#94a3b8";
-        ctx.lineWidth = i % 5 === 0 ? 2.5 : 1.2; ctx.stroke(); ctx.rotate(-ang);
+        ctx.lineWidth = i % 5 === 0 ? 2.5 : 1; ctx.stroke(); ctx.rotate(-ang);
       }
+
       ctx.font = "bold 12px Arial"; ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.textAlign = "center";
       for (var num = 1; num <= 12; num++) {
         var a = (num * Math.PI) / 6;
-        ctx.rotate(a); ctx.translate(0, -r + 23); ctx.rotate(-a); ctx.fillText(String(num), 0, 0);
-        ctx.rotate(a); ctx.translate(0, r - 23); ctx.rotate(-a);
+        ctx.rotate(a); ctx.translate(0, -r + 22); ctx.rotate(-a); ctx.fillText(String(num), 0, 0);
+        ctx.rotate(a); ctx.translate(0, r - 22); ctx.rotate(-a);
       }
+
       var now = new Date();
       var h = (now.getHours() % 12) * Math.PI / 6 + now.getMinutes() * Math.PI / 360;
       var m = now.getMinutes() * Math.PI / 30 + now.getSeconds() * Math.PI / 1800;
       var s = now.getSeconds() * Math.PI / 30;
       drawHand(h, r * 0.5, 4, "#ffffff");
-      drawHand(m, r * 0.72, 3, "#ffffff");
-      drawHand(s, r * 0.82, 1.8, "#ef4444");
-      ctx.beginPath(); ctx.arc(0, 0, 5, 0, 2 * Math.PI); ctx.fillStyle = "#ef4444"; ctx.fill();
+      drawHand(m, r * 0.72, 2.8, "#ffffff");
+      drawHand(s, r * 0.82, 1.5, "#ef4444");
+      ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 2 * Math.PI); ctx.fillStyle = "#ef4444"; ctx.fill();
     }
     setInterval(drawClock, 1000);
     drawClock();
 
-    // 2. TANGGAL & JADWAL SALAT
+    // 2. TANGGAL & JADWAL SALAT KEMENAG DKI JAKARTA
     function updateTanggal() {
       var now = new Date();
       var masehi = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
       var hijriah = "";
-      try { hijriah = " / " + new Intl.DateTimeFormat("id-TN-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(now); } catch (e) {}
+      try {
+        hijriah = " / " + new Intl.DateTimeFormat("id-TN-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(now);
+      } catch (e) {}
       document.getElementById("tanggal-lengkap").innerText = masehi + hijriah;
       document.getElementById("label-dzuhur").innerText = now.getDay() === 5 ? "Jumu'ah" : "Dzuhur";
     }
@@ -189,9 +407,10 @@
             document.getElementById("t-isya").innerText = j.isya;
             tanggalTerakhir = hariIni;
           }
-        }).catch(function(e) {});
+        }).catch(function(e) { console.log(e); });
     }
 
+    // 3. HITUNG MUNDUR WAKTU SALAT
     function updateCountdown() {
       if (!jadwalHariIni.Subuh) return;
       var now = new Date();
@@ -226,197 +445,286 @@
     }
     setInterval(updateCountdown, 1000);
 
-    // 3. PARSER CSV & KALKULASI LAPORAN KEUANGAN (MENDUKUNG FORMAT ANGKA RIBUAN KOMA & TITIK)
-    function parseCSVLine(line) {
-      var res = [], cur = "", inQ = false;
-      for (var i = 0; i < line.length; i++) {
-        var ch = line[i];
-        if (ch === '"') { inQ = !inQ; }
-        else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ""; }
-        else { cur += ch; }
+    // 4. PARSER CSV STANDAR & KALKULASI OTOMATIS LAPORAN BULANAN
+    function parseCSV(text) {
+      var rows = [];
+      var row = [];
+      var cur = "";
+      var inQuotes = false;
+      for (var i = 0; i < text.length; i++) {
+        var c = text[i];
+        var next = text[i + 1];
+        if (c === '"') {
+          if (inQuotes && next === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (c === ',' && !inQuotes) {
+          row.push(cur);
+          cur = "";
+        } else if ((c === '
+' || c === '
+') && !inQuotes) {
+          if (c === '
+' && next === '
+') i++;
+          row.push(cur);
+          rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += c;
+        }
       }
-      res.push(cur.trim());
-      return res;
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
     }
 
     function bersihkanAngka(str) {
       if (!str) return 0;
-      var clean = String(str).replace(/[^0-9-]/g, "");
-      return parseInt(clean, 10) || 0;
+      var s = String(str).trim();
+      if (!s || s === "-" || s === "0") return 0;
+      var isNeg = s.indexOf("-") !== -1 || (s.indexOf("(") !== -1 && s.indexOf(")") !== -1);
+      var digits = s.replace(/[^0-9]/g, "");
+      var num = parseInt(digits, 10) || 0;
+      return isNeg ? -num : num;
     }
 
-    function fmt(n) {
-      return Number(n || 0).toLocaleString("id-ID");
+    function formatAngka(num) {
+      return Number(num || 0).toLocaleString("id-ID");
     }
 
-    function loadLaporanKeuangan() {
-      if (!CONFIG.csvLaporanBulananUrl || CONFIG.csvLaporanBulananUrl.indexOf("http") !== 0) return;
-      fetch(CONFIG.csvLaporanBulananUrl + "&t=" + Date.now())
+    function loadLaporanBulanan() {
+      if (CONFIG.csvLaporanBulananUrl.indexOf("http") !== 0) return;
+
+      var sep = CONFIG.csvLaporanBulananUrl.indexOf("?") === -1 ? "?" : "&";
+      fetch(CONFIG.csvLaporanBulananUrl + sep + "t=" + Date.now())
         .then(function(r) { return r.text(); })
         .then(function(txt) {
-          var lines = txt.split(/\r?\n/);
-          var kotak = 0, donatur = 0, qr = 0, sarpras = 0, utilitas = 0, bisyarat = 0;
-          var totMasuk = 0, totKeluar = 0, saldoAkhir = 0;
-          var ketemuTotalBawah = false;
+          var rows = parseCSV(txt);
+          var totalKotak = 0;
+          var totalDonatur = 0;
+          var totalQR = 0;
+          var totalSarpras = 0;
+          var totalUtilitas = 0;
+          var totalBisyarat = 0;
+          var totalMasuk = 0;
+          var totalKeluar = 0;
+          var saldoAkhir = 0;
+          var namaBulan = "";
 
-          for (var i = 0; i < lines.length; i++) {
-            var c = parseCSVLine(lines[i]);
-            if (c.length < 3) continue;
+          for (var i = 0; i < rows.length; i++) {
+            var cols = rows[i];
+            if (!cols || cols.length === 0) continue;
 
-            var colA = (c[0] || "").toLowerCase();
-            var colB = (c[1] || "").toLowerCase();
-            var colC = (c[2] || "").toLowerCase();
-            var kredit = bersihkanAngka(c[3]);
-            var debit = bersihkanAngka(c[4]);
-            var saldoCol = bersihkanAngka(c[5]);
-
-            // Deteksi judul bulan dari baris pertama/kedua
-            if (colC.indexOf("laporan bulan") !== -1) {
-              var partsBulan = c[2].split("-");
-              if (partsBulan.length > 1) {
-                var namaBulan = partsBulan[1].trim().split(" ")[0];
-                document.getElementById("label-saldo").innerText = "SALDO BULAN " + namaBulan.toUpperCase();
+            // Cari judul bulan di baris atas (misal "LAPORAN BULAN - NOVEMBER 2026")
+            for (var c = 0; c < cols.length; c++) {
+              var selText = (cols[c] || "").trim();
+              if (selText.toUpperCase().indexOf("LAPORAN BULAN") !== -1) {
+                var bagian = selText.split("-");
+                if (bagian.length > 1) {
+                  namaBulan = bagian[1].trim().replace(/[0-9]/g, "").trim();
+                }
               }
             }
 
-            // Jumlahkan per kategori berdasarkan tag di Kolom B
-            if (colB === "kotak amal") { kotak += kredit; }
-            else if (colB === "donatur tetap") { donatur += kredit; }
-            else if (colB === "qr") { qr += kredit; }
-            else if (colB === "sarpras") { sarpras += debit; }
-            else if (colB === "biaya utilitas") { utilitas += debit; }
-            else if (colB === "bisyarat") { bisyarat += debit; }
+            // Deteksi otomatis kolom Tag Kategori, Kredit (Masuk), Debit (Keluar), dan Saldo
+            // Pada spreadsheet Anda: Kolom B (index 1) = Kategori, Kolom D (index 3) = Kredit, Kolom E (index 4) = Debit, Kolom F (index 5) = Saldo
+            // Jika kolom A kosong tidak ikut ter-export oleh Google Sheets, maka indeks bergeser ke kiri 1 langkah!
+            var kat = "";
+            var kredit = 0;
+            var debit = 0;
+            var saldoBaris = 0;
+            var isBarisTotal = false;
 
-            // Ambil baris TOTAL keseluruhan di bagian paling bawah tabel
-            if (colC === "total" && (kredit > 0 || debit > 0)) {
-              if (debit > 0) {
-                totMasuk = kredit;
-                totKeluar = debit;
-                ketemuTotalBawah = true;
-              } else if (!ketemuTotalBawah) {
-                totMasuk = kredit;
+            // Cek apakah kolom pertama (index 0) berisi tag kategori langsung atau kolom kedua (index 1)
+            var c0 = (cols[0] || "").trim().toLowerCase();
+            var c1 = (cols[1] || "").trim().toLowerCase();
+            var c2 = (cols[2] || "").trim().toLowerCase();
+
+            var daftarTag = ["kotak amal", "donatur tetap", "qr", "sarpras", "biaya utilitas", "bisyarat"];
+
+            if (daftarTag.indexOf(c1) !== -1) {
+              // Struktur normal (Kolom A = TGL, Kolom B = Tag, Kolom C = Ket, Kolom D = Kredit, Kolom E = Debit, Kolom F = Saldo)
+              kat = c1;
+              kredit = bersihkanAngka(cols[3]);
+              debit = bersihkanAngka(cols[4]);
+            } else if (daftarTag.indexOf(c0) !== -1) {
+              // Struktur bergeser 1 kolom ke kiri
+              kat = c0;
+              kredit = bersihkanAngka(cols[2]);
+              debit = bersihkanAngka(cols[3]);
+            }
+
+            // Cek baris TOTAL / SALDO AKHIR untuk mengambil saldo terakhir yang valid
+            var gabunganTeks = (c0 + " " + c1 + " " + c2).toLowerCase();
+            if (gabunganTeks.indexOf("total") !== -1 || gabunganTeks.indexOf("saldo awal") !== -1 || gabunganTeks.indexOf("saldo per") !== -1) {
+              isBarisTotal = true;
+              // Ambil angka paling kanan pada baris ini sebagai saldo berjalan
+              for (var k = cols.length - 1; k >= 0; k--) {
+                var valKanan = bersihkanAngka(cols[k]);
+                if (valKanan !== 0) {
+                  saldoAkhir = valKanan;
+                  break;
+                }
               }
             }
 
-            // Ambil baris Saldo Akhir di bagian paling bawah
-            if (colA.indexOf("saldo per tanggal") !== -1 && saldoCol !== 0) {
-              saldoAkhir = saldoCol;
+            if (!isBarisTotal && kat !== "") {
+              if (kat === "kotak amal") totalKotak += kredit;
+              if (kat === "donatur tetap") totalDonatur += kredit;
+              if (kat === "qr") totalQR += kredit;
+              if (kat === "sarpras") totalSarpras += debit;
+              if (kat === "biaya utilitas") totalUtilitas += debit;
+              if (kat === "bisyarat") totalBisyarat += debit;
+
+              totalMasuk += kredit;
+              totalKeluar += debit;
             }
           }
 
-          if (totMasuk === 0) totMasuk = kotak + donatur + qr;
-          if (totKeluar === 0) totKeluar = sarpras + utilitas + bisyarat;
-          if (saldoAkhir === 0) saldoAkhir = totMasuk - totKeluar;
-
-          document.getElementById("val-saldo").innerText = fmt(saldoAkhir);
-          document.getElementById("val-keluar-tot").innerText = fmt(totKeluar);
-          document.getElementById("val-masuk-tot").innerText = fmt(totMasuk);
-          document.getElementById("val-kotak").innerText = fmt(kotak);
-          document.getElementById("val-donatur").innerText = fmt(donatur);
-          document.getElementById("val-qr").innerText = fmt(qr);
-          document.getElementById("val-sarpras").innerText = fmt(sarpras);
-          document.getElementById("val-utilitas").innerText = fmt(utilitas);
-          document.getElementById("val-bisyarat").innerText = fmt(bisyarat);
-        }).catch(function(e) { console.error("Gagal memuat laporan keuangan:", e); });
+          if (namaBulan) {
+            document.getElementById("lbl-saldo").innerText = "SALDO BULAN " + namaBulan.toUpperCase();
+          }
+          document.getElementById("val-saldo").innerText = formatAngka(saldoAkhir);
+          document.getElementById("val-keluar").innerText = formatAngka(totalKeluar);
+          document.getElementById("val-masuk").innerText = formatAngka(totalMasuk);
+          document.getElementById("val-kotak").innerText = formatAngka(totalKotak);
+          document.getElementById("val-donatur").innerText = formatAngka(totalDonatur);
+          document.getElementById("val-qr").innerText = formatAngka(totalQR);
+          document.getElementById("val-sarpras").innerText = formatAngka(totalSarpras);
+          document.getElementById("val-utilitas").innerText = formatAngka(totalUtilitas);
+          document.getElementById("val-bisyarat").innerText = formatAngka(totalBisyarat);
+        }).catch(function(e) { console.log("Error Laporan Bulanan:", e); });
     }
 
-    // 4. PENGATURAN MEDIA (VIDEO & FOTO)
-    function extractYoutubeId(input) {
-      var s = input.trim();
-      if (s.indexOf("v=") !== -1) return s.split("v=")[1].split("&")[0];
-      if (s.indexOf("youtu.be/") !== -1) return s.split("youtu.be/")[1].split("?")[0];
-      if (s.indexOf("/shorts/") !== -1) return s.split("/shorts/")[1].split("?")[0];
-      return s;
+    // 5. KONVERSI LINK GOOGLE DRIVE & YOUTUBE
+    function ekstrakYoutubeId(input) {
+      var str = input.trim();
+      if (str.indexOf("youtu.be/") !== -1) return str.split("youtu.be/")[1].split(/[?&]/)[0];
+      if (str.indexOf("v=") !== -1) return str.split("v=")[1].split(/[?&]/)[0];
+      if (str.indexOf("/shorts/") !== -1) return str.split("/shorts/")[1].split(/[?&]/)[0];
+      return str;
     }
 
-    function convertDriveUrl(url) {
-      var s = url.trim();
-      var match = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/id=([a-zA-Z0-9_-]+)/);
-      if (match && match[1]) return "https://lh3.googleusercontent.com/d/" + match[1];
-      return s;
+    function konversiLinkGambar(url) {
+      var str = url.trim();
+      if (str.indexOf("drive.google.com/file/d/") !== -1) {
+        var id = str.split("/file/d/")[1].split("/")[0];
+        return "https://lh3.googleusercontent.com/d/" + id;
+      }
+      if (str.indexOf("drive.google.com/open?id=") !== -1) {
+        var id2 = str.split("open?id=")[1].split("&")[0];
+        return "https://lh3.googleusercontent.com/d/" + id2;
+      }
+      return str;
     }
 
+    // 6. DATA PENGATURAN (MULTI-VIDEO & MULTI-GAMBAR)
     function loadPengaturan() {
-      if (!CONFIG.csvSettingUrl || CONFIG.csvSettingUrl.indexOf("http") !== 0) return;
-      fetch(CONFIG.csvSettingUrl + "&t=" + Date.now())
+      if (CONFIG.csvSettingUrl.indexOf("http") !== 0) return;
+
+      var sep = CONFIG.csvSettingUrl.indexOf("?") === -1 ? "?" : "&";
+      fetch(CONFIG.csvSettingUrl + sep + "t=" + Date.now())
         .then(function(r) { return r.text(); })
         .then(function(txt) {
-          var lines = txt.split(/\r?\n/).slice(1);
-          var vids = [], imgs = [];
-          for (var i = 0; i < lines.length; i++) {
-            var c = parseCSVLine(lines[i]);
-            if (c.length < 2) continue;
-            var k = c[0].toLowerCase();
-            var v = c[1];
-            if (!v) continue;
+          var rows = parseCSV(txt);
+          var videoBaru = [];
+          var gambarBaru = [];
 
-            if (k === "running_text") {
-              document.getElementById("teks-berjalan").innerText = v;
-            } else if (k.indexOf("youtube_id") === 0) {
-              var arrV = v.split(",");
-              for (var j = 0; j < arrV.length; j++) {
-                var id = extractYoutubeId(arrV[j]);
-                if (id) vids.push(id);
+          for (var i = 1; i < rows.length; i++) {
+            var cols = rows[i];
+            if (cols.length >= 2) {
+              var k = (cols[0] || "").trim().toLowerCase();
+              var v = (cols[1] || "").trim();
+              if (!v) continue;
+
+              if (k === "running_text") {
+                document.getElementById("teks-berjalan").innerText = v;
               }
-            } else if (k.indexOf("image_url") === 0) {
-              var arrI = v.split(",");
-              for (var m = 0; m < arrI.length; m++) {
-                var link = convertDriveUrl(arrI[m]);
-                if (link.indexOf("http") === 0) imgs.push(link);
+              if (k.indexOf("youtube_id") === 0) {
+                var listV = v.split(",");
+                for (var j = 0; j < listV.length; j++) {
+                  var vid = ekstrakYoutubeId(listV[j]);
+                  if (vid) videoBaru.push(vid);
+                }
+              }
+              if (k.indexOf("image_url") === 0) {
+                var listG = v.split(",");
+                for (var m = 0; m < listG.length; m++) {
+                  var img = konversiLinkGambar(listG[m]);
+                  if (img) gambarBaru.push(img);
+                }
               }
             }
           }
-          if (vids.length > 0) daftarVideo = vids;
-          daftarGambar = imgs;
-        }).catch(function(e) {});
+          if (videoBaru.length > 0) daftarVideo = videoBaru;
+          daftarGambar = gambarBaru;
+        }).catch(function(e) { console.log(e); });
     }
 
-    // 5. ROTASI OTOMATIS VIDEO & FOTO
-    function putarMediaBerikutnya() {
+    // 7. ROTASI SLIDESHOW VIDEO & FOTO DI PANEL KANAN
+    function jalankanRotasiMedia() {
       clearTimeout(timerRotasi);
-      var elVid = document.getElementById("slide-video");
-      var elImg = document.getElementById("slide-gambar");
-      var badge = document.getElementById("media-badge");
+      var elVideo = document.getElementById("slide-video");
+      var elGambar = document.getElementById("slide-gambar");
+      var badge = document.getElementById("badge-media");
 
-      if (modeSaatIni === "video") {
-        elVid.style.display = "block";
-        elImg.style.display = "none";
-        if (idxVideo >= daftarVideo.length) idxVideo = 0;
-        var vidId = daftarVideo[idxVideo];
-        badge.innerText = "Video " + (idxVideo + 1) + "/" + daftarVideo.length;
-        var originParam = window.location.origin && window.location.origin.indexOf("http") === 0 ? "&origin=" + encodeURIComponent(window.location.origin) : "";
-        document.getElementById("player-youtube").src = "https://www.youtube.com/embed/" + vidId + "?autoplay=1&mute=1&loop=1&playlist=" + vidId + "&controls=0&rel=0" + originParam;
-        idxVideo++;
-        if (idxVideo >= daftarVideo.length && daftarGambar.length > 0) {
-          modeSaatIni = "gambar";
-          idxGambar = 0;
+      if (modeSekarang === "VIDEO") {
+        elVideo.style.display = "block";
+        elGambar.style.display = "none";
+
+        if (indexVideo >= daftarVideo.length) indexVideo = 0;
+        var vidId = daftarVideo[indexVideo];
+        var iframe = document.getElementById("player-youtube");
+        var targetSrc = "https://www.youtube.com/embed/" + vidId + "?autoplay=1&mute=1&loop=1&playlist=" + vidId + "&controls=0";
+        if (iframe.src !== targetSrc) iframe.src = targetSrc;
+
+        badge.innerText = "Video " + (indexVideo + 1) + "/" + daftarVideo.length;
+        indexVideo++;
+
+        if (indexVideo >= daftarVideo.length && daftarGambar.length > 0) {
+          indexVideo = 0;
+          modeSekarang = "GAMBAR";
         }
-        timerRotasi = setTimeout(putarMediaBerikutnya, CONFIG.durasiPerVideoDetik * 1000);
-      } else {
-        elVid.style.display = "none";
-        elImg.style.display = "flex";
-        document.getElementById("player-youtube").src = "";
-        if (idxGambar >= daftarGambar.length) idxGambar = 0;
-        badge.innerText = "Info " + (idxGambar + 1) + "/" + daftarGambar.length;
-        document.getElementById("img-poster").src = daftarGambar[idxGambar];
-        idxGambar++;
-        if (idxGambar >= daftarGambar.length) {
-          modeSaatIni = "video";
-          idxVideo = 0;
+        timerRotasi = setTimeout(jalankanRotasiMedia, CONFIG.durasiPerVideoDetik * 1000);
+
+      } else if (modeSekarang === "GAMBAR") {
+        if (daftarGambar.length === 0) {
+          modeSekarang = "VIDEO";
+          jalankanRotasiMedia();
+          return;
         }
-        timerRotasi = setTimeout(putarMediaBerikutnya, CONFIG.durasiPerGambarDetik * 1000);
+        elVideo.style.display = "none";
+        elGambar.style.display = "flex";
+
+        if (indexGambar >= daftarGambar.length) indexGambar = 0;
+        document.getElementById("img-poster").src = daftarGambar[indexGambar];
+        badge.innerText = "Info " + (indexGambar + 1) + "/" + daftarGambar.length;
+        indexGambar++;
+
+        if (indexGambar >= daftarGambar.length) {
+          indexGambar = 0;
+          modeSekarang = "VIDEO";
+        }
+        timerRotasi = setTimeout(jalankanRotasiMedia, CONFIG.durasiPerGambarDetik * 1000);
       }
     }
 
     // INISIALISASI
     fetchJadwalSalat();
-    loadLaporanKeuangan();
+    loadLaporanBulanan();
     loadPengaturan();
-    putarMediaBerikutnya();
+    jalankanRotasiMedia();
 
-    setInterval(fetchJadwalSalat, 60000);
-    setInterval(loadLaporanKeuangan, 60000);
+    setInterval(loadLaporanBulanan, 60000);
     setInterval(loadPengaturan, 60000);
+    setInterval(fetchJadwalSalat, 60000);
   </script>
 </body>
 </html>
